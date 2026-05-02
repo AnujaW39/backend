@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const Product = require('../models/Product'); // 'Product.js' ලෙස models හි ඇති බව තහවුරු කරගන්න
+const Product = require('../models/Product');
 
 // 1. සියලුම භාණ්ඩ ලබා ගැනීම
 router.get('/all', async (req, res) => {
@@ -28,7 +28,7 @@ router.post('/add', async (req, res) => {
     }
 });
 
-// 3. භාණ්ඩයක් මකා දැමීම (Delete)
+// 3. භාණ්ඩයක් මකා දැමීම
 router.delete('/:id', async (req, res) => {
     try {
         const deletedProduct = await Product.findByIdAndDelete(req.params.id);
